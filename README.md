@@ -1,157 +1,57 @@
-<table width="100%">
-  <tr>
-    <td align="left" width="120">
-      <img src="apps/web/public/logos/opencut/icon.svg" alt="OpenCut Logo" width="100" />
-    </td>
-    <td align="right">
-      <h1>OpenCut</h1>
-      <h3 style="margin-top: -10px;">A free, open-source video editor for web, desktop, and mobile.</h3>
-    </td>
-  </tr>
-</table>
+# OpenCut :D
 
-## Sponsors
+![OpenCut editor preview](photos/Opencutthumbnail.png)
 
-Thanks to [Vercel](https://vercel.com?utm_source=github-opencut&utm_campaign=oss) and [fal.ai](https://fal.ai?utm_source=github-opencut&utm_campaign=oss) for their support of open-source software.
+OpenCut is a free, open-source video editor for the web. We have also been
+working on a Windows desktop shell, so the editor can live in its own app window
+instead of another browser tab.
 
-<a href="https://vercel.com/oss">
-  <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge.svg" />
-</a>
+## What’s new :O
 
-<a href="https://fal.ai">
-  <img alt="Powered by fal.ai" src="https://img.shields.io/badge/Powered%20by-fal.ai-000000?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTMuMDkgOC4yNkwyMCAxMEwxMy4wOSAxNS43NEwxMiAyMkwxMC45MSAxNS43NEw0IDEwTDEwLjkxIDguMjZMMTIgMloiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=" />
-</a>
+- **A more useful preview:** playback is smoother, and you can zoom into the
+  canvas and pan around it when you need to work on fine details. Fit-to-view
+  and actual-size controls make it easy to get back to the full frame.
+- **More room to create:** set a custom canvas size, choose a solid, gradient,
+  or blurred background, and use masks on video and image layers.
+- **More control on the timeline:** edit keyframe easing in the graph editor,
+  adjust clip speed and volume, and work with multiple clips together.
+- **A clearer editing workspace:** updated timeline spacing and audio waveforms
+  make it easier to follow tracks and see what is happening during playback.
 
-## Why?
+## Windows desktop app :P
 
-- **Privacy**: Your videos stay on your device
-- **Free features**: Most basic CapCut features are now paywalled 
-- **Simple**: People want editors that are easy to use - CapCut proved that
+The Windows app wraps the hosted editor in a desktop window built with
+WebView2. It has a custom dark title bar, back/forward/reload controls, and an
+address bar. The .NET runtime is bundled with the app, but an internet
+connection and the Microsoft Edge WebView2 Runtime are still required.
 
-## Project Structure
+To build the Windows app from the repository root, run this in PowerShell:
 
-- `apps/web/`: Next.js web application
-- `apps/desktop/`: Native desktop app built with GPUI (in progress)
-- `apps/windows/`: Windows desktop shell for the hosted web editor
-- `rust/`: Platform-agnostic core: GPU compositor, effects, masks, and WASM bindings. We're actively migrating business logic here from TypeScript.
-- `docs/`: Architecture and subsystem documentation
-
-## Getting Started
-
-### Prerequisites
-
-- [Bun](https://bun.sh/docs/installation)
-- [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/)
-
-> **Note:** Docker is optional but recommended for running the local database and Redis. If you only want to work on frontend features, you can skip it.
-
-### Setup
-
-1. Fork and clone the repository
-
-2. Copy the environment file:
-
-   ```bash
-   # Unix/Linux/Mac
-   cp apps/web/.env.example apps/web/.env.local
-
-   # Windows PowerShell
-   Copy-Item apps/web/.env.example apps/web/.env.local
-   ```
-
-3. Start the database and Redis:
-
-   ```bash
-   docker compose up -d db redis serverless-redis-http
-   ```
-
-4. Install dependencies and start the dev server:
-
-   ```bash
-   bun install
-   bun dev:web
-   ```
-
-The application will be available at [http://localhost:3000](http://localhost:3000).
-
-The `.env.example` has sensible defaults that match the Docker Compose config — it should work out of the box.
-
-### Desktop setup
-
-Desktop is opt-in. If you're only working on the web app, skip this entirely.
-
-If you want to get ready for `apps/desktop`, see [`apps/desktop/README.md`](apps/desktop/README.md). It's a two-step setup: Rust toolchain first, then desktop native dependencies.
-
-For a usable Windows app that opens the hosted editor, run `.\apps\windows\build.ps1` in PowerShell. It creates `apps\windows\publish\OpenCut.exe` and adds an OpenCut shortcut to the current user's Start Menu. This wrapper requires an internet connection and the Microsoft Edge WebView2 Runtime; see [`apps/windows/README.md`](apps/windows/README.md).
-
-### Local WASM development
-
-Only needed if you're editing `rust/wasm` and want the web app to use your local build instead of the published package.
-
-1. Build the package once from the repo root:
-
-   ```bash
-   bun run build:wasm
-   ```
-
-2. Register the generated package for linking:
-
-   ```bash
-   cd rust/wasm/pkg
-   bun link
-   ```
-
-3. Link `apps/web` to the local package:
-
-   ```bash
-   cd apps/web
-   bun link opencut-wasm
-   ```
-
-4. Rebuild on changes while you work:
-
-   ```bash
-   bun dev:wasm
-   ```
-
-To switch `apps/web` back to the published package, run:
-
-```bash
-cd apps/web
-bun add opencut-wasm
+```powershell
+.\apps\windows\build.ps1
 ```
 
-### Self-Hosting with Docker
+The script publishes a self-contained x64 `OpenCut.exe` and adds shortcuts to
+the current user's Desktop and Start Menu.
 
-To run everything (including a production build of the app) in Docker:
+## Run the web app locally
+
+Install [Bun](https://bun.sh/docs/installation), then from the repository root:
 
 ```bash
-docker compose up -d
+bun install
+bun dev:web
 ```
 
-The app will be available at [http://localhost:3100](http://localhost:3100).
+The editor will be available at [http://localhost:3000](http://localhost:3000).
+Docker is optional; it is useful when you want to run the local database and
+other supporting services.
 
-## Contributing
+## Project layout
 
-We welcome contributions! While we're actively developing and refactoring certain areas, there are plenty of opportunities to contribute effectively.
+- `apps/web/` — the Next.js editor
+- `apps/windows/` — the Windows WebView2 desktop shell
+- `apps/desktop/` — an early native GPUI app
+- `rust/` — shared rendering, effects, masks, and time code
 
-**🎯 Focus areas:** Timeline functionality, project management, performance, bug fixes, and UI improvements outside the preview panel.
-
-**⚠️ Avoid for now:** Preview panel enhancements (fonts, stickers, effects) and export functionality - we're refactoring these with a new binary rendering approach.
-
-See our [Contributing Guide](.github/CONTRIBUTING.md) for detailed setup instructions, development guidelines, and complete focus area guidance.
-
-**Quick start for contributors:**
-
-- Fork the repo and clone locally
-- Follow the setup instructions in CONTRIBUTING.md
-- Working on `apps/desktop`? See [`apps/desktop/README.md`](apps/desktop/README.md) for setup
-- Create a feature branch and submit a PR
-
-## License
-
-[MIT LICENSE](LICENSE)
-
----
-
-![Star History Chart](https://api.star-history.com/svg?repos=opencut-app/opencut&type=Date)
+OpenCut is licensed under the [MIT License](LICENSE).
