@@ -1,6 +1,6 @@
 # OpenCut for Windows
 
-![OpenCut thumbnail](![OpenCut thumbnail](photos/Opencutthumbnail.png)
+![OpenCut thumbnail](photos/Opencutthumbnail.png)
 
 OpenCut is a free, open-source video editor. This Windows app opens the hosted
 OpenCut editor in a desktop window using Microsoft Edge WebView2. It includes a
